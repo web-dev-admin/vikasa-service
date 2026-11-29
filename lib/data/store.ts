@@ -777,7 +777,21 @@ class VikasaDataStore {
     return req;
   }
 
-  confirmCustomerRequirement(id: string, operatorNotes?: string): ServiceRequest | undefined {
+  confirmCustomerRequirement(
+    id: string,
+    operatorNotes?: string,
+    updatedDetails?: {
+      service_name?: string;
+      service_id?: string;
+      district?: string;
+      formatted_address?: string;
+      latitude?: number;
+      longitude?: number;
+      preferred_date?: string;
+      preferred_time_slot?: string;
+      custom_service_note?: string;
+    }
+  ): ServiceRequest | undefined {
     this.init();
     const req = this.requests.find((r) => r.id === id);
     if (!req) return undefined;
@@ -790,6 +804,29 @@ class VikasaDataStore {
       req.admin_notes = req.admin_notes
         ? `${req.admin_notes}\n[Confirmed] ${operatorNotes}`
         : `[Confirmed] ${operatorNotes}`;
+    }
+
+    if (updatedDetails) {
+      if (updatedDetails.service_name) req.service_name = updatedDetails.service_name;
+      if (updatedDetails.service_id) req.service_id = updatedDetails.service_id;
+      if (updatedDetails.district) req.district = updatedDetails.district;
+      if (updatedDetails.formatted_address) req.formatted_address = updatedDetails.formatted_address;
+      if (updatedDetails.latitude !== undefined) req.latitude = updatedDetails.latitude;
+      if (updatedDetails.longitude !== undefined) req.longitude = updatedDetails.longitude;
+      if (updatedDetails.preferred_date) req.preferred_date = updatedDetails.preferred_date;
+      if (updatedDetails.preferred_time_slot) req.preferred_time_slot = updatedDetails.preferred_time_slot;
+      if (updatedDetails.custom_service_note !== undefined) req.custom_service_note = updatedDetails.custom_service_note;
+    }
+
+    // Also sync to customer record
+    if (req.customer_phone) {
+      const cleanPhone = req.customer_phone.replace(/\D/g, '').slice(-10);
+      const cust = this.customers.find((c) => c.phone.replace(/\D/g, '').slice(-10) === cleanPhone);
+      if (cust) {
+        if (updatedDetails?.district) cust.district = updatedDetails.district;
+        if (updatedDetails?.formatted_address) cust.address = updatedDetails.formatted_address;
+        cust.updated_at = new Date().toISOString();
+      }
     }
 
     this.persist();

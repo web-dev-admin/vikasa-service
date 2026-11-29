@@ -57,12 +57,12 @@ export async function POST(
       dataStore.verifyWorker(technician_id, session.email, 'Auto-verified by administrator on assignment');
     }
 
-    // 3. Technician must be available
-    if (worker.availability === 'busy') {
+    // 3. Technician availability check (can be overridden by administrator on explicit dispatch)
+    if (worker.availability === 'busy' && !bypass_acceptance_check && !body.force_assign) {
       return NextResponse.json(
         {
           success: false,
-          error: `Technician ${worker.full_name} is currently busy with another active assignment.`,
+          error: `Technician ${worker.full_name} is currently busy with another active assignment. Pass force_assign to override.`,
           code: 'WORKER_BUSY',
         },
         { status: 409 }
@@ -116,7 +116,22 @@ export async function POST(
         }
 
         if (sbErr) {
-          console.error('[Requests:assign:POST] Supabase update error:', sbErr.message);
+          // If foreign key constraint failed because worker is not yet in Supabase workers table,
+          // update without assigned_worker_id so status, name, and phone still sync cleanly!
+          if (sbErr.code === '23503' || sbErr.message?.includes('foreign key')) {
+            const fallbackPayload = {
+              assigned_worker_name: worker.full_name,
+              assigned_worker_phone: worker.phone,
+              status: 'ASSIGNED',
+              updated_at: new Date().toISOString(),
+            };
+            await supabase
+              .from('service_requests')
+              .update(fallbackPayload)
+              .eq('id', id);
+          } else {
+            console.error('[Requests:assign:POST] Supabase update error:', sbErr.message);
+          }
         }
       } catch (err) {
         console.warn('Supabase assignment sync error:', err);

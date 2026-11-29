@@ -9,6 +9,7 @@ import {
   REQUEST_STATUS_LABELS,
   getStatusBadgeInfo,
   VIKASA_CONFIG,
+  getDistrictCoordinates,
 } from '@/lib/constants';
 import {
   calculateDistanceKm,
@@ -57,6 +58,17 @@ export default function AdminDashboardPage() {
 
   // Customer Detail Modal
   const [selectedRequest, setSelectedRequest] = useState<ServiceRequest | null>(null);
+
+  // Client Verification Modal State
+  const [verifyingRequest, setVerifyingRequest] = useState<ServiceRequest | null>(null);
+  const [verifyNotes, setVerifyNotes] = useState('');
+  const [verifyConfirmed, setVerifyConfirmed] = useState(false);
+  const [verifyService, setVerifyService] = useState('');
+  const [verifyDistrict, setVerifyDistrict] = useState('Erode');
+  const [verifyAddress, setVerifyAddress] = useState('');
+  const [verifyDate, setVerifyDate] = useState('');
+  const [verifyTimeSlot, setVerifyTimeSlot] = useState('');
+  const [isVerifyingClient, setIsVerifyingClient] = useState(false);
 
   // Technician Assignment Modal
   const [assigningRequest, setAssigningRequest] = useState<ServiceRequest | null>(null);
@@ -140,7 +152,9 @@ export default function AdminDashboardPage() {
   };
 
   // Status Counts
-  const countNew = requests.filter((r) => r.status === 'NEW' || r.status === 'CUSTOMER_TO_CALL').length;
+  const countNew = requests.filter(
+    (r) => (r.status === 'NEW' || r.status === 'CUSTOMER_TO_CALL') && !r.customer_confirmed
+  ).length;
   const countConfirmed = requests.filter(
     (r) =>
       r.customer_confirmed ||
@@ -154,7 +168,7 @@ export default function AdminDashboardPage() {
   // Filter requests by active category
   const filteredRequests = requests.filter((r) => {
     if (activeCategory === 'NEW') {
-      return r.status === 'NEW' || r.status === 'CUSTOMER_TO_CALL';
+      return (r.status === 'NEW' || r.status === 'CUSTOMER_TO_CALL') && !r.customer_confirmed;
     }
     if (activeCategory === 'CONFIRMED') {
       return (
@@ -173,8 +187,118 @@ export default function AdminDashboardPage() {
     return true;
   });
 
+  // Action: Open Client Verification Modal
+  const openVerifyClientModal = (req: ServiceRequest, e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
+    setVerifyingRequest(req);
+    const stdMatch = STANDARDIZED_SERVICES.find((s) =>
+      matchServiceOrTrade([req.service_name], [req.service_id], s.name, s.id)
+    );
+    setVerifyService(stdMatch ? stdMatch.name : req.service_name);
+    setVerifyDistrict(req.district || 'Erode');
+    setVerifyAddress(req.formatted_address || '');
+    setVerifyDate(req.preferred_date || '');
+    setVerifyTimeSlot(req.preferred_time_slot || '');
+    setVerifyNotes(req.admin_notes || '');
+    setVerifyConfirmed(Boolean(req.customer_confirmed));
+  };
+
+  // Action: Complete Client Verification
+  const handleCompleteClientVerification = async (assignImmediately: boolean = false) => {
+    if (!verifyingRequest || !verifyConfirmed || isVerifyingClient) return;
+    setIsVerifyingClient(true);
+
+    const targetReq = verifyingRequest;
+    const notes = verifyNotes.trim() || 'Telephonic verification completed by Admin';
+    const coords = getDistrictCoordinates(verifyDistrict);
+
+    const updatePayload = {
+      status: 'CUSTOMER_CONFIRMED' as RequestStatus,
+      note: notes,
+      service_name: verifyService || targetReq.service_name,
+      district: verifyDistrict || targetReq.district,
+      formatted_address: verifyAddress || targetReq.formatted_address,
+      latitude: coords.lat,
+      longitude: coords.lon,
+      preferred_date: verifyDate || targetReq.preferred_date,
+      preferred_time_slot: verifyTimeSlot || targetReq.preferred_time_slot,
+    };
+
+    // 1. Immediate local store update
+    dataStore.confirmCustomerRequirement(targetReq.id, notes, {
+      service_name: updatePayload.service_name,
+      district: updatePayload.district,
+      formatted_address: updatePayload.formatted_address,
+      latitude: updatePayload.latitude,
+      longitude: updatePayload.longitude,
+      preferred_date: updatePayload.preferred_date,
+      preferred_time_slot: updatePayload.preferred_time_slot,
+    });
+
+    // 2. Immediate React state update
+    const updatedReq: ServiceRequest = {
+      ...targetReq,
+      customer_confirmed: true,
+      customer_confirmed_at: new Date().toISOString(),
+      status: 'CUSTOMER_CONFIRMED' as RequestStatus,
+      service_name: updatePayload.service_name,
+      district: updatePayload.district,
+      formatted_address: updatePayload.formatted_address,
+      latitude: updatePayload.latitude,
+      longitude: updatePayload.longitude,
+      preferred_date: updatePayload.preferred_date,
+      preferred_time_slot: updatePayload.preferred_time_slot,
+      admin_notes: notes,
+    };
+
+    setRequests((prev) =>
+      prev.map((r) => (r.id === targetReq.id ? updatedReq : r))
+    );
+
+    if (selectedRequest && selectedRequest.id === targetReq.id) {
+      setSelectedRequest(updatedReq);
+    }
+
+    // 3. API & Supabase persistence
+    const token = typeof window !== 'undefined'
+      ? JSON.parse(localStorage.getItem('vikasa_admin_auth') || '{}').token
+      : null;
+
+    try {
+      await fetch(`/api/requests/${encodeURIComponent(targetReq.id)}/status`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-portal': 'true',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify(updatePayload),
+      });
+    } catch (e) {
+      console.warn('API error during customer verification:', e);
+    }
+
+    setVerifyingRequest(null);
+    setIsVerifyingClient(false);
+
+    if (assignImmediately) {
+      showToast(`Booking #${targetReq.request_number} verified! Opening technician allocation...`);
+      openAssignModal(updatedReq);
+    } else {
+      setActiveCategory('CONFIRMED');
+      showToast(`Booking #${targetReq.request_number} verified and moved to Verified Customers!`);
+    }
+
+    loadData();
+  };
+
   // Action: Confirm Customer Request
   const handleConfirmRequest = async (requestId: string) => {
+    const target = requests.find((r) => r.id === requestId);
+    if (target) {
+      openVerifyClientModal(target);
+      return;
+    }
     dataStore.confirmCustomerRequirement(requestId, 'Confirmed with customer by Admin');
     setRequests((prev) =>
       prev.map((r) =>
@@ -222,7 +346,12 @@ export default function AdminDashboardPage() {
       matchServiceOrTrade([request.service_name], [request.service_id], s.name, s.id)
     );
     setTechFilterService(stdMatch ? stdMatch.name : 'ALL');
-    setTechFilterDistrict(request.district || 'ALL');
+
+    // Smart district matching: check if workers exist in customer's district
+    const reqDistrict = request.district || 'Erode';
+    const hasSameDistrict = workers.some((w) => matchDistrict(w.district, reqDistrict));
+    // If technicians are registered in this district, set district filter; otherwise default to ALL with distances sorted!
+    setTechFilterDistrict(hasSameDistrict ? reqDistrict : 'ALL');
     setTechFilterAvailability('ALL');
   };
 
@@ -300,11 +429,19 @@ export default function AdminDashboardPage() {
   const recommendedTechnicians = assigningRequest
     ? workers
         .map((w) => {
+          const custCoords = (assigningRequest.latitude && assigningRequest.longitude)
+            ? { lat: assigningRequest.latitude, lon: assigningRequest.longitude }
+            : getDistrictCoordinates(assigningRequest.district);
+
+          const techCoords = (w.latitude && w.longitude)
+            ? { lat: w.latitude, lon: w.longitude }
+            : getDistrictCoordinates(w.district);
+
           const dist = calculateDistanceKm(
-            assigningRequest.latitude || VIKASA_CONFIG.coordinates.lat,
-            assigningRequest.longitude || VIKASA_CONFIG.coordinates.lon,
-            w.latitude || VIKASA_CONFIG.coordinates.lat,
-            w.longitude || VIKASA_CONFIG.coordinates.lon
+            custCoords.lat,
+            custCoords.lon,
+            techCoords.lat,
+            techCoords.lon
           );
 
           const matchesService = matchServiceOrTrade(
@@ -344,23 +481,28 @@ export default function AdminDashboardPage() {
           return true;
         })
         .sort((a, b) => {
-          // 1. Same district first
-          if (a.matchesDistrict && !b.matchesDistrict) return -1;
-          if (!a.matchesDistrict && b.matchesDistrict) return 1;
+          // 1. Both Trade Match AND District Match first
+          const aBoth = a.matchesService && a.matchesDistrict ? 1 : 0;
+          const bBoth = b.matchesService && b.matchesDistrict ? 1 : 0;
+          if (aBoth !== bBoth) return bBoth - aBoth;
 
           // 2. Matching trade service first
           if (a.matchesService && !b.matchesService) return -1;
           if (!a.matchesService && b.matchesService) return 1;
 
-          // 3. Available first
+          // 3. Same district first
+          if (a.matchesDistrict && !b.matchesDistrict) return -1;
+          if (!a.matchesDistrict && b.matchesDistrict) return 1;
+
+          // 4. Available first
           if (a.availability === 'available' && b.availability !== 'available') return -1;
           if (a.availability !== 'available' && b.availability === 'available') return 1;
 
-          // 4. Distance nearest first
+          // 5. Distance nearest first
           if (a.distance_km !== b.distance_km) return a.distance_km - b.distance_km;
 
-          // 5. Higher experience first
-          return b.experience_years - a.experience_years;
+          // 6. Higher experience first
+          return (b.experience_years || 0) - (a.experience_years || 0);
         })
     : [];
 
@@ -566,15 +708,15 @@ export default function AdminDashboardPage() {
                         <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                         <span>Verified</span>
                       </span>
-                    ) : req.status === 'NEW' || req.status === 'CUSTOMER_TO_CALL' ? (
+                    ) : req.status === 'NEW' || req.status === 'CUSTOMER_TO_CALL' || !req.customer_confirmed ? (
                       <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          handleConfirmRequest(req.id);
+                          openVerifyClientModal(req, e);
                         }}
                         className="text-[10px] font-bold px-2.5 py-1 rounded-xl bg-amber-500 hover:bg-amber-600 text-white shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1"
-                        title="Click to verify and confirm customer requirement"
+                        title="Click to start telephonic verification for this customer"
                       >
                         <Check className="w-3 h-3" />
                         <span>Verify Customer</span>
@@ -855,14 +997,14 @@ export default function AdminDashboardPage() {
                 <span>WhatsApp</span>
               </a>
 
-              {selectedRequest.status === 'NEW' ? (
+              {selectedRequest.status === 'NEW' || selectedRequest.status === 'CUSTOMER_TO_CALL' || !selectedRequest.customer_confirmed ? (
                 <button
                   type="button"
-                  onClick={() => handleConfirmRequest(selectedRequest.id)}
+                  onClick={() => openVerifyClientModal(selectedRequest)}
                   className="py-3 px-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold flex items-center justify-center gap-1 shadow-sm transition-colors cursor-pointer text-center"
                 >
                   <Check className="w-4 h-4" />
-                  <span>Confirm</span>
+                  <span>Verify</span>
                 </button>
               ) : selectedRequest.status === 'ASSIGNED' ? (
                 <button
@@ -889,6 +1031,222 @@ export default function AdminDashboardPage() {
       )}
 
       {/* ========================================================================= */}
+      {/* CLIENT BOOKING TELEPHONIC VERIFICATION MODAL */}
+      {/* ========================================================================= */}
+      {verifyingRequest && (
+        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+          <div className="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto p-5 sm:p-6 space-y-4 shadow-2xl animate-in slide-in-from-bottom-4">
+            {/* Modal Header */}
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div>
+                <span className="text-[10px] font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200 uppercase tracking-wider inline-flex items-center gap-1">
+                  <PhoneCall className="w-3 h-3 text-amber-600" />
+                  <span>Client Telephonic Verification</span>
+                </span>
+                <h2 className="text-lg font-black text-slate-900 mt-1">
+                  Verify Booking #{verifyingRequest.request_number} — {verifyingRequest.customer_name}
+                </h2>
+                <p className="text-xs text-slate-500">
+                  {verifyingRequest.service_name} • {verifyingRequest.district || 'Erode'}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setVerifyingRequest(null)}
+                className="p-2 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Calling & Messaging Quick Triggers */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <a
+                href={getTelUrl(verifyingRequest.customer_phone)}
+                className="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition-colors"
+              >
+                <PhoneCall className="w-3.5 h-3.5 text-emerald-400" />
+                <span>Call Client (+91 {verifyingRequest.customer_phone})</span>
+              </a>
+              <a
+                href={getWhatsAppUrl(
+                  verifyingRequest.customer_phone,
+                  `Vanakkam ${verifyingRequest.customer_name}, this is VIKASA Services regarding your ${verifyingRequest.service_name} booking #${verifyingRequest.request_number}. We are confirming your service requirements and address at ${verifyingRequest.formatted_address || verifyingRequest.district} to allocate the nearest qualified technician.`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition-colors"
+              >
+                <MessageCircle className="w-3.5 h-3.5 text-white" />
+                <span>WhatsApp Client</span>
+              </a>
+            </div>
+
+            {/* Requirement Details & Editable Call Refinements */}
+            <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-bold text-slate-700 uppercase tracking-wider">
+                  Requirement &amp; Location Refinements
+                </span>
+                <span className="text-[10px] text-slate-400 font-medium">Update based on call</span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-600 mb-1">
+                    Confirmed Service / Trade Category
+                  </label>
+                  <select
+                    value={verifyService}
+                    onChange={(e) => setVerifyService(e.target.value)}
+                    className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-amber-500"
+                  >
+                    {!STANDARDIZED_SERVICES.some((s) => s.name === verifyService) && (
+                      <option value={verifyService}>{verifyService} (Current / Custom)</option>
+                    )}
+                    {STANDARDIZED_SERVICES.map((s) => (
+                      <option key={s.id} value={s.name}>
+                        {s.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-600 mb-1">
+                    Confirmed District
+                  </label>
+                  <select
+                    value={verifyDistrict}
+                    onChange={(e) => setVerifyDistrict(e.target.value)}
+                    className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-amber-500"
+                  >
+                    {TAMIL_NADU_DISTRICTS.map((d) => (
+                      <option key={d} value={d}>
+                        {d}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[10px] font-bold text-slate-600 mb-1">
+                  Confirmed Address / Landmark
+                </label>
+                <input
+                  type="text"
+                  value={verifyAddress}
+                  onChange={(e) => setVerifyAddress(e.target.value)}
+                  placeholder="Door No, Street, Landmark, Area"
+                  className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-medium text-slate-800 focus:ring-2 focus:ring-amber-500"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-600 mb-1">
+                    Preferred Date
+                  </label>
+                  <input
+                    type="date"
+                    value={verifyDate}
+                    onChange={(e) => setVerifyDate(e.target.value)}
+                    className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-medium text-slate-800 focus:ring-2 focus:ring-amber-500"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-600 mb-1">
+                    Preferred Time Slot
+                  </label>
+                  <input
+                    type="text"
+                    value={verifyTimeSlot}
+                    onChange={(e) => setVerifyTimeSlot(e.target.value)}
+                    placeholder="e.g. 10:00 AM - 01:00 PM"
+                    className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-medium text-slate-800 focus:ring-2 focus:ring-amber-500"
+                  />
+                </div>
+              </div>
+
+              {(verifyingRequest.custom_service_note || verifyingRequest.description) && (
+                <div className="p-2 bg-amber-50/70 border border-amber-200 rounded-xl text-xs space-y-0.5">
+                  <span className="text-[10px] font-bold text-amber-900 uppercase tracking-wider block">
+                    Original Customer Note:
+                  </span>
+                  <p className="text-slate-700 italic">
+                    &quot;{verifyingRequest.custom_service_note || verifyingRequest.description}&quot;
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {/* Telephonic Verification Notes */}
+            <div className="space-y-1">
+              <label className="text-xs font-bold text-slate-700 block">
+                Verification Call Notes &amp; Scope Details
+              </label>
+              <textarea
+                rows={3}
+                value={verifyNotes}
+                onChange={(e) => setVerifyNotes(e.target.value)}
+                placeholder="e.g. Spoke with client by phone, confirmed 2 ceiling fan installations and 1 switchboard replacement. Site available tomorrow 10 AM, landmark opposite Bus Stand."
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium focus:ring-2 focus:ring-amber-500 bg-white resize-none"
+              />
+            </div>
+
+            {/* Mandatory Verification Gate Checkbox */}
+            <label className="p-3 bg-amber-50/70 border border-amber-200 rounded-2xl flex items-start gap-2.5 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={verifyConfirmed}
+                onChange={(e) => setVerifyConfirmed(e.target.checked)}
+                className="mt-0.5 w-4 h-4 rounded border-amber-300 text-amber-600 focus:ring-amber-500 cursor-pointer"
+              />
+              <span className="text-xs text-amber-950 font-medium leading-snug">
+                I have spoken with <strong>{verifyingRequest.customer_name}</strong> by phone and verified their service requirement, location, and timing.
+              </span>
+            </label>
+
+            {/* Actions */}
+            <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => setVerifyingRequest(null)}
+                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer"
+              >
+                Cancel
+              </button>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  disabled={!verifyConfirmed || isVerifyingClient}
+                  onClick={() => handleCompleteClientVerification(false)}
+                  className="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 disabled:opacity-40 disabled:cursor-not-allowed text-slate-800 text-xs font-bold cursor-pointer flex items-center gap-1.5"
+                  title="Verify customer requirement and move to Verified Active queue"
+                >
+                  <Check className="w-3.5 h-3.5 text-slate-600" />
+                  <span>Verify Only</span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={!verifyConfirmed || isVerifyingClient}
+                  onClick={() => handleCompleteClientVerification(true)}
+                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-bold shadow-xs cursor-pointer flex items-center gap-1.5"
+                  title="Verify customer and immediately open nearby technician matching"
+                >
+                  <UserCheck className="w-4 h-4" />
+                  <span>{isVerifyingClient ? 'Verifying...' : 'Verify & Assign Technician Now'}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================================= */}
       {/* 11. TECHNICIAN MATCHING & ASSIGNMENT MODAL */}
       {/* ========================================================================= */}
       {assigningRequest && (
@@ -897,20 +1255,21 @@ export default function AdminDashboardPage() {
             {/* Header */}
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
               <div>
-                <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider">
-                  Nearby Technician Matching
+                <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider flex items-center gap-1">
+                  <Sparkles className="w-3 h-3 text-emerald-600" />
+                  <span>Nearby Technician Matching</span>
                 </span>
-                <h2 className="text-lg font-black text-slate-900">
+                <h2 className="text-lg font-black text-slate-900 mt-0.5">
                   Assign for: {assigningRequest.customer_name}
                 </h2>
                 <p className="text-xs text-slate-500">
-                  {assigningRequest.service_name} • {assigningRequest.district || 'Erode'}
+                  {assigningRequest.service_name} • <strong>{assigningRequest.district || 'Erode'}</strong>
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setAssigningRequest(null)}
-                className="p-2 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200"
+                className="p-2 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -919,7 +1278,7 @@ export default function AdminDashboardPage() {
             {/* Quick Filters: Service, District, Availability */}
             <div className="grid grid-cols-3 gap-2 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
               <div>
-                <label className="block text-[10px] font-bold text-slate-600 mb-0.5">Service</label>
+                <label className="block text-[10px] font-bold text-slate-600 mb-0.5">Service Trade</label>
                 <select
                   value={techFilterService}
                   onChange={(e) => setTechFilterService(e.target.value)}
@@ -935,14 +1294,19 @@ export default function AdminDashboardPage() {
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold text-slate-600 mb-0.5">District</label>
+                <label className="block text-[10px] font-bold text-slate-600 mb-0.5">District Filter</label>
                 <select
                   value={techFilterDistrict}
                   onChange={(e) => setTechFilterDistrict(e.target.value)}
                   className="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-800"
                 >
-                  <option value="ALL">All Districts</option>
-                  {TAMIL_NADU_DISTRICTS.map((d) => (
+                  <option value="ALL">All Districts (By Distance)</option>
+                  {assigningRequest.district && (
+                    <option value={assigningRequest.district}>
+                      📍 {assigningRequest.district} (Customer)
+                    </option>
+                  )}
+                  {TAMIL_NADU_DISTRICTS.filter((d) => d !== assigningRequest.district).map((d) => (
                     <option key={d} value={d}>
                       {d}
                     </option>
@@ -957,19 +1321,24 @@ export default function AdminDashboardPage() {
                   onChange={(e) => setTechFilterAvailability(e.target.value)}
                   className="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-800"
                 >
-                  <option value="available">Available Only</option>
-                  <option value="ALL">All States</option>
+                  <option value="ALL">All</option>
+                  <option value="available">Available</option>
                   <option value="busy">Busy</option>
                 </select>
               </div>
             </div>
 
+            {techFilterDistrict === 'ALL' && (
+              <div className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50/70 border border-emerald-200/60 rounded-xl text-[11px] text-emerald-800 font-medium">
+                <Navigation className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                <span>
+                  Technicians ranked by proximity to <strong>{assigningRequest.district || 'Erode'}</strong> &amp; trade match.
+                </span>
+              </div>
+            )}
+
             {/* Recommended Technicians List */}
             <div className="space-y-2.5 max-h-96 overflow-y-auto pr-1">
-              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
-                Ranked by Distance &amp; Availability ({recommendedTechnicians.length} matches)
-              </span>
-
               {recommendedTechnicians.length === 0 ? (
                 <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200 text-center space-y-3">
                   <AlertCircle className="w-8 h-8 text-amber-500 mx-auto" />
@@ -989,7 +1358,7 @@ export default function AdminDashboardPage() {
                       }}
                       className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition-colors cursor-pointer"
                     >
-                      Reset Filters (Show All)
+                      Reset Filters (Show All Nearby)
                     </button>
                     <Link
                       href="/admin/workers"
@@ -1000,15 +1369,18 @@ export default function AdminDashboardPage() {
                   </div>
                 </div>
               ) : (
-                recommendedTechnicians.map((tech) => (
+                recommendedTechnicians.map((tech, idx) => (
                   /* Technician Card */
                   <div
                     key={tech.id}
                     className="p-3.5 bg-slate-50 hover:bg-white rounded-2xl border border-slate-200 hover:border-emerald-500 transition-all space-y-2.5"
                   >
-                    <div className="flex items-start justify-between">
+                    <div className="flex items-start justify-between gap-2">
                       <div>
                         <div className="flex items-center gap-2 flex-wrap">
+                          <span className="text-[10px] font-black px-1.5 py-0.5 rounded-md bg-slate-200 text-slate-700">
+                            #{idx + 1}
+                          </span>
                           <h4 className="text-sm font-bold text-slate-900">{tech.full_name}</h4>
                           <span
                             className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${
@@ -1034,10 +1406,16 @@ export default function AdminDashboardPage() {
                               TRADE MATCH
                             </span>
                           )}
+                          {tech.matchesDistrict && (
+                            <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
+                              <MapPin className="w-2.5 h-2.5" />
+                              SAME DISTRICT
+                            </span>
+                          )}
                         </div>
 
                         <p className="text-xs text-slate-600 mt-0.5">
-                          {tech.skills[0] || 'Technician'} • <strong>{tech.distance_km} km away</strong> • {tech.district || 'Erode'}
+                          {tech.skills.join(', ') || 'Technician'} • <strong>{tech.distance_km} km away</strong> • {tech.district || 'Erode'}
                         </p>
                       </div>
 

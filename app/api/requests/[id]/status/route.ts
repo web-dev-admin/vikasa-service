@@ -31,7 +31,19 @@ export async function PATCH(
 
     const { id } = await params;
     const body = await request.json();
-    const { status, note } = body;
+    const {
+      status,
+      note,
+      service_name,
+      service_id,
+      district,
+      formatted_address,
+      latitude,
+      longitude,
+      preferred_date,
+      preferred_time_slot,
+      custom_service_note,
+    } = body;
 
     if (!status || !VALID_STATUSES.includes(status)) {
       return NextResponse.json(
@@ -54,7 +66,17 @@ export async function PATCH(
       dataStore.cancelRequest(id, note);
       dataStore.updateRequestStatus(id, status, note);
     } else if (status === 'CUSTOMER_CONFIRMED') {
-      dataStore.confirmCustomerRequirement(id, note);
+      dataStore.confirmCustomerRequirement(id, note, {
+        service_name,
+        service_id,
+        district,
+        formatted_address,
+        latitude,
+        longitude,
+        preferred_date,
+        preferred_time_slot,
+        custom_service_note,
+      });
     } else {
       dataStore.updateRequestStatus(id, status, note);
     }
@@ -73,6 +95,14 @@ export async function PATCH(
         if (note) {
           updatePayload.admin_notes = note;
         }
+        if (service_name) updatePayload.service_name = service_name;
+        if (service_id) updatePayload.service_id = service_id;
+        if (district) updatePayload.district = district;
+        if (formatted_address) updatePayload.formatted_address = formatted_address;
+        if (latitude !== undefined) updatePayload.latitude = latitude;
+        if (longitude !== undefined) updatePayload.longitude = longitude;
+        if (preferred_date) updatePayload.preferred_date = preferred_date;
+        if (preferred_time_slot) updatePayload.preferred_time_slot = preferred_time_slot;
 
         const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
         const { data: updatedRows, error: sbErr } = await supabase
