@@ -448,8 +448,8 @@ export default function LandingPage() {
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-1">
               Find &amp; Book Your Service
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1">
-              Select or search below. Direct coordinator verification for Erode and across Tamil Nadu.
+            <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
+              Explore Interior Design, Carpentry &amp; Plywood Work, Painting &amp; Wall Finish, Electrical &amp; Lighting, Plumbing, AC &amp; Appliances, Deep Cleaning, and Other Services with direct coordinator verification in Erode and Tamil Nadu.
             </p>
           </div>
 

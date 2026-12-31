@@ -22,6 +22,7 @@ export interface ServicePageData {
   group: ServiceGroup;
   groupLabel: string;
   bookingCat: string;
+  serviceCategory: string;
   serviceType: string;
   seoTitle: string;
   metaDescription: string;
@@ -53,6 +54,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     group: 'interiors',
     groupLabel: 'Interiors & Living Spaces',
     bookingCat: 'interior-design',
+    serviceCategory: 'Interior Design',
     serviceType: 'Interior Design',
     seoTitle: 'Interior Designers in Erode',
     metaDescription:
@@ -64,6 +66,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
       'commercial interior design Erode',
       'turnkey interiors Erode',
       'interior design consultation Erode',
+      'Interior Design',
+      'Interior Design in Erode',
+      'Interior Design Tamil Nadu',
     ],
     h1: 'Turnkey Interior Design Services in Erode',
     eyebrow: 'Residential & Commercial Interiors',
@@ -152,6 +157,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     group: 'interiors',
     groupLabel: 'Interiors & Living Spaces',
     bookingCat: 'interior-design',
+    serviceCategory: 'Interior Design',
     serviceType: 'Modular Kitchen Design & Installation',
     seoTitle: 'Modular Kitchen Designers in Erode',
     metaDescription:
@@ -162,6 +168,8 @@ export const SERVICE_PAGES: ServicePageData[] = [
       'custom modular kitchen Erode',
       'modular kitchen installation Erode',
       'plywood modular kitchen Erode',
+      'Interior Design',
+      'Carpentry & Plywood Work',
     ],
     h1: 'Custom Modular Kitchen Design & Installation in Erode',
     eyebrow: 'BWP Marine Plywood Kitchens',
@@ -250,6 +258,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     group: 'interiors',
     groupLabel: 'Interiors & Living Spaces',
     bookingCat: 'interior-design',
+    serviceCategory: 'Interior Design',
     serviceType: 'Custom Wardrobe Design & Installation',
     seoTitle: 'Custom Wardrobes in Erode',
     metaDescription:
@@ -260,6 +269,8 @@ export const SERVICE_PAGES: ServicePageData[] = [
       'sliding wardrobe Erode',
       'plywood wardrobe makers Erode',
       'custom storage solutions Erode',
+      'Interior Design',
+      'Carpentry & Plywood Work',
     ],
     h1: 'Custom Plywood Wardrobes & Bedroom Storage in Erode',
     eyebrow: 'Sliding, Hinged & Loft Storage',
@@ -348,6 +359,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     group: 'interiors',
     groupLabel: 'Interiors & Living Spaces',
     bookingCat: 'interior-design',
+    serviceCategory: 'Interior Design',
     serviceType: 'TV Unit Design & Living Room Paneling',
     seoTitle: 'TV Unit & Living Room Design in Erode',
     metaDescription:
@@ -358,6 +370,8 @@ export const SERVICE_PAGES: ServicePageData[] = [
       'custom TV cabinet Erode',
       'wooden TV unit Erode',
       'living room wall paneling Erode',
+      'Interior Design',
+      'Carpentry & Plywood Work',
     ],
     h1: 'TV Unit Design & Living Room Paneling in Erode',
     eyebrow: 'Media Walls & Floating Consoles',
@@ -446,6 +460,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     group: 'interiors',
     groupLabel: 'Interiors & Living Spaces',
     bookingCat: 'interior-design',
+    serviceCategory: 'Interior Design',
     serviceType: 'False Ceiling Installation',
     seoTitle: 'False Ceiling Designers in Erode',
     metaDescription:
@@ -455,6 +470,8 @@ export const SERVICE_PAGES: ServicePageData[] = [
       'gypsum false ceiling Erode',
       'POP ceiling design Erode',
       'home ceiling installation Erode',
+      'Interior Design',
+      'Electrical & Lighting',
     ],
     h1: 'Gypsum & POP False Ceiling Installation in Erode',
     eyebrow: 'Architectural Ceilings & Lighting',
@@ -538,6 +555,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     group: 'woodwork',
     groupLabel: 'Carpentry & Plywood',
     bookingCat: 'carpentry',
+    serviceCategory: 'Carpentry & Plywood Work',
     serviceType: 'Carpentry & Furniture Repair',
     seoTitle: 'Carpenter in Erode | Wood & Lock Repair',
     metaDescription:
@@ -550,6 +568,8 @@ export const SERVICE_PAGES: ServicePageData[] = [
       'window repair Erode',
       'lock installation Erode',
       'custom woodwork Erode',
+      'Carpentry & Plywood Work',
+      'Carpentry & Plywood Work in Erode',
     ],
     h1: 'Verified Carpentry & Furniture Repair Services in Erode',
     eyebrow: 'On-Demand Skilled Carpenters',
@@ -633,6 +653,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     group: 'woodwork',
     groupLabel: 'Carpentry & Plywood',
     bookingCat: 'carpentry',
+    serviceCategory: 'Carpentry & Plywood Work',
     serviceType: 'Custom Plywood Fabrication',
     seoTitle: 'Custom Plywood Work in Erode',
     metaDescription:
@@ -643,6 +664,8 @@ export const SERVICE_PAGES: ServicePageData[] = [
       'plywood wardrobe makers Erode',
       'carpentry services Erode',
       'modular kitchen Erode',
+      'Carpentry & Plywood Work',
+      'Carpentry & Plywood Work Tamil Nadu',
     ],
     h1: 'Custom Plywood Work & Fabrication in Erode',
     eyebrow: 'Calibrated BWP & Commercial Plywood',
@@ -726,6 +749,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     group: 'repairs',
     groupLabel: 'Home Repairs & Appliances',
     bookingCat: 'electrical',
+    serviceCategory: 'Electrical & Lighting',
     serviceType: 'Electrical Repair & Installation',
     seoTitle: 'Electrician in Erode | Repairs & Fans',
     metaDescription:
@@ -737,6 +761,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
       'switchboard repair Erode',
       'ceiling fan installation Erode',
       'home electrical maintenance Erode',
+      'Electrical & Lighting',
+      'Electrical & Lighting in Erode',
+      'Electrical & Lighting Tamil Nadu',
     ],
     h1: 'Verified Electrician & Electrical Services in Erode',
     eyebrow: 'Safe Home Electrical Repairs',
@@ -820,6 +847,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     group: 'repairs',
     groupLabel: 'Home Repairs & Appliances',
     bookingCat: 'plumbing',
+    serviceCategory: 'Plumbing',
     serviceType: 'Plumbing & Pipe Repair',
     seoTitle: 'Plumber in Erode | Leak & Tap Repair',
     metaDescription:
@@ -832,6 +860,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
       'drainage repair Erode',
       'water tank plumbing Erode',
       'toilet repair Erode',
+      'Plumbing',
+      'Plumbing in Erode',
+      'Plumbing Tamil Nadu',
     ],
     h1: 'Verified Plumber & Plumbing Repair Services in Erode',
     eyebrow: 'Leak Detection, Fittings & Tank Plumbing',
@@ -915,6 +946,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     group: 'finishing',
     groupLabel: 'Painting & Cleaning',
     bookingCat: 'painting',
+    serviceCategory: 'Painting & Wall Finish',
     serviceType: 'House Painting & Wall Finishing',
     seoTitle: 'House Painters in Erode',
     metaDescription:
@@ -925,6 +957,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
       'interior painting Erode',
       'exterior wall painting Erode',
       'wall finishing services Erode',
+      'Painting & Wall Finish',
+      'Painting & Wall Finish in Erode',
+      'Painting & Wall Finish Tamil Nadu',
     ],
     h1: 'Interior & Exterior House Painting Services in Erode',
     eyebrow: 'Surface Prep & Clean Wall Finishes',
@@ -1008,6 +1043,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     group: 'repairs',
     groupLabel: 'Home Repairs & Appliances',
     bookingCat: 'ac-service',
+    serviceCategory: 'AC & Appliances',
     serviceType: 'Air Conditioner Service & Repair',
     seoTitle: 'AC Service & Repair in Erode',
     metaDescription:
@@ -1017,6 +1053,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
       'AC repair Erode',
       'air conditioner maintenance Erode',
       'AC gas refilling Erode',
+      'AC & Appliances',
+      'AC & Appliances in Erode',
+      'AC & Appliances Tamil Nadu',
     ],
     h1: 'AC Service, Cleaning & Repair in Erode',
     eyebrow: 'Split & Window AC Technicians',
@@ -1100,6 +1139,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     group: 'repairs',
     groupLabel: 'Home Repairs & Appliances',
     bookingCat: 'ac-appliances',
+    serviceCategory: 'AC & Appliances',
     serviceType: 'Washing Machine Repair',
     seoTitle: 'Washing Machine Repair in Erode',
     metaDescription:
@@ -1108,6 +1148,8 @@ export const SERVICE_PAGES: ServicePageData[] = [
     secondaryKeywords: [
       'home appliance repair Erode',
       'AC service in Erode',
+      'AC & Appliances',
+      'AC & Appliances Erode',
     ],
     h1: 'Washing Machine Repair & Service in Erode',
     eyebrow: 'Front-Load, Top-Load & Semi-Automatic',
@@ -1191,6 +1233,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     group: 'finishing',
     groupLabel: 'Painting & Cleaning',
     bookingCat: 'cleaning',
+    serviceCategory: 'Deep Cleaning',
     serviceType: 'Home Deep Cleaning',
     seoTitle: 'Home Cleaning Services in Erode',
     metaDescription:
@@ -1200,6 +1243,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
       'bathroom cleaning Erode',
       'kitchen deep cleaning Erode',
       'water tank cleaning Erode',
+      'Deep Cleaning',
+      'Deep Cleaning in Erode',
+      'Deep Cleaning Tamil Nadu',
     ],
     h1: 'Home, Bathroom, Kitchen & Water Tank Cleaning in Erode',
     eyebrow: 'Deep Cleaning & Sanitization',
@@ -1282,22 +1328,22 @@ export const SERVICE_GROUPS: { id: ServiceGroup; label: string; description: str
   {
     id: 'interiors',
     label: 'Turnkey Interiors & Modular Spaces',
-    description: 'End-to-end 3D design, IS:710 BWP marine plywood kitchens, wardrobes, TV units, and false ceilings.',
+    description: 'Interior Design: end-to-end 3D design, IS:710 BWP marine plywood kitchens, wardrobes, TV units, and false ceilings.',
   },
   {
     id: 'woodwork',
-    label: 'Carpentry & Custom Plywood Work',
-    description: 'On-demand door, lock, and furniture repairs plus custom-sized plywood fabrication.',
+    label: 'Carpentry & Plywood Work',
+    description: 'Carpentry & Plywood Work: on-demand door, lock, and furniture repairs plus custom-sized plywood fabrication.',
   },
   {
     id: 'repairs',
     label: 'Electrical, Plumbing & Appliances',
-    description: 'Background-verified technicians for safe repairs, installations, and seasonal maintenance.',
+    description: 'Background-verified technicians for Electrical & Lighting, Plumbing, and AC & Appliances repairs and seasonal maintenance.',
   },
   {
     id: 'finishing',
-    label: 'Painting & Deep Cleaning',
-    description: 'Surface-prepared interior/exterior painting and hygienic bathroom, kitchen, and water tank cleaning.',
+    label: 'Painting & Wall Finish & Deep Cleaning',
+    description: 'Surface-prepared Painting & Wall Finish and hygienic Deep Cleaning for bathrooms, kitchens, and water tanks.',
   },
 ];
 

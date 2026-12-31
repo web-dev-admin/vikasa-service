@@ -69,6 +69,14 @@ export function buildLocalBusinessSchema() {
       },
     ],
     knowsAbout: [
+      'Interior Design',
+      'Carpentry & Plywood Work',
+      'Painting & Wall Finish',
+      'Electrical & Lighting',
+      'Plumbing',
+      'AC & Appliances',
+      'Deep Cleaning',
+      'Other Services',
       'Modular Kitchen Design',
       'Turnkey Interior Design',
       'Custom Plywood Wardrobes',
@@ -188,7 +196,19 @@ export function buildLocalBusinessSchema() {
           itemOffered: {
             '@type': 'Service',
             name: 'Home Deep Cleaning Services',
+            category: 'Deep Cleaning',
             url: absoluteUrl('/services/cleaning'),
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Other Services',
+            category: 'Other Services',
+            description:
+              'Custom or unlisted home service requests in Erode confirmed directly by our operations coordinator.',
+            url: absoluteUrl('/request?cat=other'),
           },
         },
       ],
@@ -314,6 +334,7 @@ export function buildServiceDetailGraph(service: ServicePageData) {
         '@id': `${pageUrl}#service`,
         name: service.name,
         serviceType: service.serviceType,
+        category: service.serviceCategory,
         description: service.metaDescription,
         url: pageUrl,
         provider: { '@id': SEO_BRAND.businessId },
