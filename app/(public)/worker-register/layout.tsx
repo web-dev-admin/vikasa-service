@@ -1,38 +1,45 @@
 import type { Metadata } from 'next';
+import JsonLd from '@/components/seo/JsonLd';
+import { SEO_BRAND, absoluteUrl } from '@/lib/seo/config';
+import { buildBreadcrumbOnlyGraph } from '@/lib/seo/schema';
 
 export const metadata: Metadata = {
-  title: 'Join as a Verified Technician | Vikasa Services & Interiors',
+  title: 'Join Our Technician Network in Erode',
   description:
-    'Apply to join Vikasa Services verified artisan network in Erode and Tamil Nadu. Steady dispatches, verified projects, and local support for carpenters, electricians, plumbers, painters, and AC technicians.',
+    'Register with Vikasa Services as a carpenter, electrician, plumber, painter, AC technician, or cleaning specialist in Erode and Tamil Nadu.',
   alternates: {
-    canonical: '/worker-register',
+    canonical: absoluteUrl('/worker-register'),
   },
   openGraph: {
-    title: 'Join as a Verified Technician | Vikasa Services & Interiors',
+    title: 'Join Our Technician Network in Erode | Vikasa Services',
     description:
-      'Apply to join Vikasa Services verified artisan network in Erode and Tamil Nadu. Steady dispatches, verified projects, and local support.',
-    url: '/worker-register',
+      'Apply to join Vikasa Services technician network in Erode and Tamil Nadu for coordinator-managed local service jobs.',
+    url: absoluteUrl('/worker-register'),
+    siteName: SEO_BRAND.shortName,
+    locale: 'en_IN',
+    type: 'website',
+    images: [
+      {
+        url: SEO_BRAND.ogImagePath,
+        width: SEO_BRAND.ogImageWidth,
+        height: SEO_BRAND.ogImageHeight,
+        alt: SEO_BRAND.ogImageAlt,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Join Our Technician Network in Erode | Vikasa Services',
+    description:
+      'Registration portal for carpenters, electricians, plumbers, painters, and AC technicians in Erode and Tamil Nadu.',
+    images: [SEO_BRAND.ogImagePath],
   },
 };
 
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: 'Home',
-      item: 'https://vikasaservices.in',
-    },
-    {
-      '@type': 'ListItem',
-      position: 2,
-      name: 'Join as a Verified Technician',
-      item: 'https://vikasaservices.in/worker-register',
-    },
-  ],
-};
+const breadcrumbSchema = buildBreadcrumbOnlyGraph([
+  { name: 'Home', path: '/' },
+  { name: 'Join as a Technician', path: '/worker-register' },
+]);
 
 export default function WorkerRegisterLayout({
   children,
@@ -41,12 +48,8 @@ export default function WorkerRegisterLayout({
 }) {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+      <JsonLd data={breadcrumbSchema} />
       {children}
     </>
   );
 }
-

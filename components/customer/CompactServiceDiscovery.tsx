@@ -11,11 +11,20 @@ import {
   Layout,
   Search,
   ArrowRight,
-  Check,
   ChevronRight,
 } from 'lucide-react';
 import { STANDARDIZED_SERVICES } from '@/lib/constants';
-import { INITIAL_CATEGORIES } from '@/lib/taxonomy/catalog';
+
+const SERVICE_PAGE_MAP: Record<string, string> = {
+  'interior-design': '/services/interior-design',
+  carpentry: '/services/carpentry',
+  painting: '/services/painting',
+  electrical: '/services/electrical',
+  plumbing: '/services/plumbing',
+  'ac-service': '/services/ac-service',
+  cleaning: '/services/cleaning',
+  other: '/services',
+};
 
 const iconMap: Record<string, React.ElementType> = {
   Sparkles,
@@ -130,27 +139,43 @@ export default function CompactServiceDiscovery() {
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
         {filteredServices.map((srv) => {
           const Icon = iconMap[srv.icon] || Sparkles;
+          const detailsHref = SERVICE_PAGE_MAP[srv.slug] || '/services';
 
           return (
-            <Link
+            <div
               key={srv.id}
-              href={`/request?cat=${srv.slug}`}
-              className="group bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-500 hover:shadow-md transition-all flex flex-col justify-between text-left active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 min-h-[120px]"
+              className="group bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-500 hover:shadow-md transition-all flex flex-col justify-between text-left min-h-[120px]"
             >
-              <div>
+              <Link
+                href={detailsHref}
+                className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 rounded-xl"
+              >
                 <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors mb-2.5 shrink-0">
                   <Icon className="w-5 h-5" />
                 </div>
                 <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-emerald-700 transition-colors line-clamp-1">
                   {srv.name}
                 </h3>
-              </div>
+              </Link>
 
-              <div className="pt-2 mt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-emerald-700">
-                <span>Book Service</span>
-                <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              <div className="pt-2 mt-2 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] font-bold">
+                <Link
+                  href={`/request?cat=${srv.slug}`}
+                  className="text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 rounded"
+                >
+                  <span>Book Service</span>
+                  <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+                {srv.slug !== 'other' && (
+                  <Link
+                    href={detailsHref}
+                    className="text-slate-500 hover:text-emerald-700 transition-colors"
+                  >
+                    Details
+                  </Link>
+                )}
               </div>
-            </Link>
+            </div>
           );
         })}
       </div>

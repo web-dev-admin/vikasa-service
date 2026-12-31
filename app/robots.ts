@@ -1,35 +1,39 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
+import { absoluteUrl, isPreviewDeployment } from '@/lib/seo/config';
 
 export default function robots(): MetadataRoute.Robots {
-  const productionUrl = 'https://vikasaservices.in';
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL && !process.env.NEXT_PUBLIC_SITE_URL.includes('vercel.app')
-      ? process.env.NEXT_PUBLIC_SITE_URL
-      : productionUrl;
+  // Block crawling of non-production preview/staging deployments
+  if (isPreviewDeployment()) {
+    return {
+      rules: [
+        {
+          userAgent: '*',
+          disallow: ['/'],
+        },
+      ],
+    };
+  }
 
   return {
     rules: [
       {
         userAgent: '*',
         allow: ['/'],
-        disallow: [
-          '/admin',
-          '/admin/*',
-          '/api',
-          '/api/*',
-        ],
+        disallow: ['/admin', '/admin/', '/api', '/api/'],
       },
+      // AI Search & Answer-Engine Crawlers (explicitly allowed for public visibility)
       {
-        userAgent: ['OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended'],
+        userAgent: ['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'Applebot'],
         allow: ['/'],
-        disallow: [
-          '/admin',
-          '/admin/*',
-          '/api',
-          '/api/*',
-        ],
+        disallow: ['/admin', '/admin/', '/api', '/api/'],
+      },
+      // AI Model Training Crawlers (preserving client's open discovery policy)
+      {
+        userAgent: ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended'],
+        allow: ['/'],
+        disallow: ['/admin', '/admin/', '/api', '/api/'],
       },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: absoluteUrl('/sitemap.xml'),
   };
 }

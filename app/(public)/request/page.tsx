@@ -5,48 +5,52 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ChevronLeft, ShieldCheck, PhoneCall, MessageCircle } from 'lucide-react';
 import { VIKASA_CONFIG } from '@/lib/constants';
+import JsonLd from '@/components/seo/JsonLd';
+import { SEO_BRAND, absoluteUrl } from '@/lib/seo/config';
+import { buildBreadcrumbOnlyGraph } from '@/lib/seo/schema';
 
 export const metadata: Metadata = {
-  title: 'Book a Service or Interior Consultation | Vikasa Services',
+  title: 'Book Home Services in Erode',
   description:
-    'Book verified home service technicians (carpentry, plumbing, electrical, painting, AC service) and turnkey interior consultations in Erode and Tamil Nadu on vikasaservices.in.',
+    'Book verified home service technicians (carpentry, plumbing, electrical, painting, AC service, cleaning) and turnkey interior consultations in Erode and Tamil Nadu.',
   alternates: {
-    canonical: '/request',
+    canonical: absoluteUrl('/request'),
   },
   openGraph: {
-    title: 'Book a Service or Interior Consultation | Vikasa Services',
+    title: 'Book Home Services in Erode | Vikasa Services',
     description:
-      'Verified technicians and bespoke interior design in Erode and Tamil Nadu. Fast coordination on vikasaservices.in.',
-    url: '/request',
+      'Verified technicians and bespoke interior design consultations in Erode and Tamil Nadu. Fast coordination on vikasaservices.in.',
+    url: absoluteUrl('/request'),
+    siteName: SEO_BRAND.shortName,
+    locale: 'en_IN',
+    type: 'website',
+    images: [
+      {
+        url: SEO_BRAND.ogImagePath,
+        width: SEO_BRAND.ogImageWidth,
+        height: SEO_BRAND.ogImageHeight,
+        alt: SEO_BRAND.ogImageAlt,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Book Home Services in Erode | Vikasa Services',
+    description:
+      'Schedule verified home repairs or interior design consultations in Erode and Tamil Nadu.',
+    images: [SEO_BRAND.ogImagePath],
   },
 };
 
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: 'Home',
-      item: 'https://vikasaservices.in',
-    },
-    {
-      '@type': 'ListItem',
-      position: 2,
-      name: 'Book a Service or Consultation',
-      item: 'https://vikasaservices.in/request',
-    },
-  ],
-};
+const breadcrumbSchema = buildBreadcrumbOnlyGraph([
+  { name: 'Home', path: '/' },
+  { name: 'Book a Service', path: '/request' },
+]);
 
 export default function RequestServicePage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-emerald-50/40 via-white to-slate-50 py-8 px-4">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+      <JsonLd data={breadcrumbSchema} />
       <div className="max-w-xl mx-auto space-y-6">
         {/* Navigation & Trust Header */}
         <div className="flex items-center justify-between">

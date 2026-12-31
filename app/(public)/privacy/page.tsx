@@ -3,19 +3,52 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ShieldCheck, ChevronLeft, Lock, Eye, FileText, Phone } from 'lucide-react';
 import { VIKASA_CONFIG } from '@/lib/constants';
+import JsonLd from '@/components/seo/JsonLd';
+import { SEO_BRAND, absoluteUrl } from '@/lib/seo/config';
+import { buildBreadcrumbOnlyGraph } from '@/lib/seo/schema';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Vikasa Services & Interiors',
+  title: 'Privacy Policy',
   description:
-    'Privacy Policy for Vikasa Services & Interiors (vikasaservices.in). Learn how we handle customer and technician data, cookies, and advertising analytics with complete confidentiality.',
+    'Privacy Policy for Vikasa Services & Interiors (vikasaservices.in). Learn how we handle customer bookings, technician data, cookies, and analytics securely.',
   alternates: {
-    canonical: '/privacy',
+    canonical: absoluteUrl('/privacy'),
+  },
+  openGraph: {
+    title: 'Privacy Policy | Vikasa Services',
+    description:
+      'How Vikasa Services & Interiors protects customer and technician personal information across Erode and Tamil Nadu.',
+    url: absoluteUrl('/privacy'),
+    siteName: SEO_BRAND.shortName,
+    locale: 'en_IN',
+    type: 'website',
+    images: [
+      {
+        url: SEO_BRAND.ogImagePath,
+        width: SEO_BRAND.ogImageWidth,
+        height: SEO_BRAND.ogImageHeight,
+        alt: SEO_BRAND.ogImageAlt,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Privacy Policy | Vikasa Services',
+    description:
+      'How Vikasa Services & Interiors protects customer and technician personal information across Erode and Tamil Nadu.',
+    images: [SEO_BRAND.ogImagePath],
   },
 };
+
+const breadcrumbSchema = buildBreadcrumbOnlyGraph([
+  { name: 'Home', path: '/' },
+  { name: 'Privacy Policy', path: '/privacy' },
+]);
 
 export default function PrivacyPolicyPage() {
   return (
     <div className="min-h-screen bg-slate-50 py-10 px-4 text-slate-800">
+      <JsonLd data={breadcrumbSchema} />
       <div className="max-w-3xl mx-auto space-y-6">
         <Link
           href="/"
