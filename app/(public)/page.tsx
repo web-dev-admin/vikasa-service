@@ -4,52 +4,99 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {
   Wrench,
-  Zap,
-  Hammer,
-  Tv,
-  Sparkles,
   PhoneCall,
   ShieldCheck,
   ArrowRight,
   MessageCircle,
   Phone,
-  Layout,
   HelpCircle,
   MapPin,
   Layers,
   UserCheck,
   CheckCircle2,
 } from 'lucide-react';
-import { INITIAL_CATEGORIES } from '@/lib/taxonomy/catalog';
 import { VIKASA_CONFIG } from '@/lib/constants';
 import HeroEstimateWidget from '@/components/customer/HeroEstimateWidget';
 import HeaderNav from '@/components/navigation/HeaderNav';
 import CompactServiceDiscovery from '@/components/customer/CompactServiceDiscovery';
+import SiteFooter from '@/components/layout/SiteFooter';
+import JsonLd from '@/components/seo/JsonLd';
+import { SEO_BRAND, absoluteUrl } from '@/lib/seo/config';
+import { buildHomepageGraph } from '@/lib/seo/schema';
 
 export const metadata: Metadata = {
-  title: 'Vikasa Services & Interiors — Home Services, Interior Design & Plywood Works in Tamil Nadu',
+  title: {
+    absolute: 'Interior Designers & Home Services in Erode | Vikasa',
+  },
   description:
-    'Vikasa Services (vikasaservices.in) is Tamil Nadu\'s trusted destination for turnkey interior design, modular kitchens, custom plywood craftsmanship, and on-demand verified technicians (carpentry, electrical, plumbing, painting, and AC repairs). Serving Erode, Coimbatore, Salem, Tiruppur & across Tamil Nadu. Call/WhatsApp: +91 98656 52420.',
+    'Turnkey interior design, modular kitchens, IS:710 marine plywood wardrobes, and verified carpentry, electrical, plumbing, painting & AC services in Erode.',
   alternates: {
-    canonical: '/',
+    canonical: absoluteUrl('/'),
   },
   openGraph: {
-    title: 'Vikasa Services & Interiors — Home Services & Interior Design in Tamil Nadu',
+    title: 'Interior Designers & Home Services in Erode | Vikasa',
     description:
-      'Turnkey interior design, custom plywood woodwork, and verified technicians for carpentry, electrical, plumbing, painting & AC services in Erode and Tamil Nadu. Visit vikasaservices.in.',
-    url: '/',
+      'Turnkey interior design, custom plywood woodwork, and verified technicians for carpentry, electrical, plumbing, painting & AC services in Erode and Tamil Nadu.',
+    url: absoluteUrl('/'),
+    siteName: SEO_BRAND.shortName,
+    locale: 'en_IN',
+    type: 'website',
+    images: [
+      {
+        url: SEO_BRAND.ogImagePath,
+        width: SEO_BRAND.ogImageWidth,
+        height: SEO_BRAND.ogImageHeight,
+        alt: SEO_BRAND.ogImageAlt,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Interior Designers & Home Services in Erode | Vikasa',
+    description:
+      'Modular kitchens, custom wardrobes, false ceilings, and verified home technicians across Erode & Tamil Nadu. Call/WhatsApp: +91 98656 52420.',
+    images: [SEO_BRAND.ogImagePath],
   },
 };
 
-const iconMap: { [key: string]: React.ElementType } = {
-  Wrench,
-  Zap,
-  Hammer,
-  Tv,
-  Sparkles,
-  Layout,
-  HelpCircle,
-};
+const HOME_FAQS = [
+  {
+    question:
+      'What grade of plywood and hardware does Vikasa Interiors use for modular kitchens and wardrobes in Erode?',
+    answer:
+      'We strictly utilize 100% IS:710 certified Boiling Waterproof (BWP) marine-grade plywood with calibrated cores for all kitchen and wardrobe frameworks. Surfaces are finished with scratch-resistant acrylic or high-pressure laminates with factory CNC edge-banding. For hardware, we integrate premium soft-close tandem boxes, concealed hydraulic hinges, and anti-warp aluminum profiles from trusted brands like Hafele, Hettich, and Ebco.',
+  },
+  {
+    question:
+      'What is the difference between turnkey interior design and on-demand home trade repairs?',
+    answer:
+      'Turnkey interior design is an end-to-end service where our team manages the complete space transformation—from initial 3D design and space planning to factory woodwork, false ceiling, lighting, painting, and handover in Erode and across Tamil Nadu. In contrast, on-demand home services dispatch verified individual technicians (carpenters, electricians, plumbers, painters, or AC mechanics) for specific repair or installation tasks via our coordinator-managed dispatch pool.',
+  },
+  {
+    question:
+      'Which areas in Erode and Tamil Nadu does Vikasa Services cover?',
+    answer:
+      'Our primary operational base covers all areas in Erode, including Perundurai Road, Thindal, Bhavani, Gobichettipalayam, Chithode, Modakkurichi, Veerappanchatram, Surampatti, Solar, and Komarapalayam. We also execute complete residential turnkey interior projects across western and central Tamil Nadu, including Coimbatore, Salem, Tiruppur, and Namakkal upon prior consultation.',
+  },
+  {
+    question:
+      'How does Vikasa protect customer privacy and ensure technician quality?',
+    answer:
+      'Unlike open contractor listing portals that broadcast your phone number to multiple random vendors, Vikasa operates on a 100% human-coordinated dispatch model. A dedicated operations coordinator verifies your requirement over the phone and assigns a background-verified specialist from our internal pool. Your contact details remain confidential with our coordination desk.',
+  },
+  {
+    question:
+      'How can I get a 3D design consultation and cost estimate for my home in Erode?',
+    answer:
+      'You can request a free consultation either online through our Book a Service form or by contacting our helpline directly via Phone or WhatsApp at +91 98656 52420. Our coordinator will schedule a convenient site measurement visit in Erode, after which we deliver a detailed 3D layout, material specifications, and transparent itemized pricing.',
+  },
+  {
+    question:
+      'What warranties are provided on interior woodwork and installations?',
+    answer:
+      'Our BWP 710 marine plywood carries up to a 10-year warranty against borer infestation and delamination under standard residential usage. All functional hardware components (hydraulic hinges, drawer runners) carry respective manufacturer warranties, and our installation workmanship is backed by post-handover support.',
+  },
+];
 
 const PROJECT_SHOWCASE = [
   {
@@ -61,6 +108,7 @@ const PROJECT_SHOWCASE = [
     description:
       'Engineered for Indian cooking styles with 710-grade boiling waterproof plywood, scratch-resistant acrylic shutters, and ergonomic pull-out tandem boxes.',
     categorySlug: 'interior-design',
+    servicePath: '/services/modular-kitchen',
   },
   {
     title: 'Custom Floor-to-Ceiling Wardrobe',
@@ -71,6 +119,7 @@ const PROJECT_SHOWCASE = [
     description:
       'Seamless master bedroom storage featuring calibrated plywood core, anti-warp profile handles, smoked glass display cabinets, and motion-sensing LED wardrobe lighting.',
     categorySlug: 'interior-design',
+    servicePath: '/services/custom-wardrobes',
   },
   {
     title: 'Luxury Living & TV Entertainment Unit',
@@ -81,6 +130,7 @@ const PROJECT_SHOWCASE = [
     description:
       'Statement living room focal point with floating wooden media console, concealed ambient cove lighting, Italian marble accents, and hidden wire management.',
     categorySlug: 'interior-design',
+    servicePath: '/services/tv-unit-design',
   },
 ];
 
@@ -88,6 +138,7 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 selection:bg-emerald-600 selection:text-white pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] sm:pb-0">
+      <JsonLd data={buildHomepageGraph(HOME_FAQS)} />
       {/* 1. Top Announcement & Direct Helpline Bar */}
       <div className="bg-slate-900 text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5 text-center sm:text-left">
@@ -366,13 +417,19 @@ export default function LandingPage() {
                   </div>
                 </div>
 
-                <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between">
+                <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between gap-2">
                   <Link
-                    href={`/request?cat=${project.categorySlug}`}
+                    href={project.servicePath}
                     className="text-xs font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 rounded-lg"
                   >
-                    <span>Enquire For This Concept</span>
+                    <span>Explore Service</span>
                     <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                  <Link
+                    href={`/request?cat=${project.categorySlug}`}
+                    className="text-[11px] font-bold text-slate-600 hover:text-emerald-700 transition-colors"
+                  >
+                    Enquire Now
                   </Link>
                 </div>
               </div>
@@ -396,13 +453,21 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <Link
-            href="/request"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 self-start md:self-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 rounded-lg"
-          >
-            <span>Custom Requirement</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-4 self-start md:self-auto">
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 rounded-lg"
+            >
+              <span>View All 13 Services</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/request"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 rounded-lg"
+            >
+              <span>Custom Requirement</span>
+            </Link>
+          </div>
         </div>
 
         <CompactServiceDiscovery />
@@ -582,115 +647,8 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 8. Elegant Footer with Verified Business Details */}
-      <footer className="bg-slate-950 text-slate-400 py-12 px-4 text-xs border-t border-slate-900">
-        <div className="max-w-6xl mx-auto space-y-8">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-            {/* Logo and Tagline */}
-            <div className="md:col-span-5 space-y-3">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl overflow-hidden shadow-sm ring-1 ring-emerald-500/30 shrink-0 bg-slate-900 flex items-center justify-center">
-                  <Image
-                    src={VIKASA_CONFIG.logoPath}
-                    alt="Vikasa Interiors Logo"
-                    width={40}
-                    height={40}
-                    className="object-cover w-full h-full"
-                  />
-                </div>
-                <div>
-                  <span className="text-base font-black text-white block">VIKASA INTERIORS</span>
-                  <span className="text-[10px] text-emerald-400 uppercase tracking-wider font-semibold">
-                    Interior Design & Plywood Craftsmanship
-                  </span>
-                </div>
-              </div>
-
-              <p className="text-xs text-slate-400 max-w-sm leading-relaxed">
-                Erode&apos;s specialist in custom modular kitchens, designer wardrobes, living room entertainment units, and complete turnkey residential and commercial interiors.
-              </p>
-
-              <div className="pt-2 text-xs font-semibold text-slate-300 space-y-1">
-                <p>📍 {VIKASA_CONFIG.address.street}, {VIKASA_CONFIG.address.city}, {VIKASA_CONFIG.address.state} - {VIKASA_CONFIG.address.postalCode}</p>
-                <p>📞 Phone: <a href={VIKASA_CONFIG.telUrl} className="text-emerald-400 hover:underline">{VIKASA_CONFIG.phoneDisplay}</a></p>
-                <p>💬 WhatsApp: <a href={VIKASA_CONFIG.whatsappUrl} target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:underline">{VIKASA_CONFIG.phone}</a></p>
-                <p>🕒 Working Hours: Mon – Sat: 9:00 AM – 8:00 PM (Sun By Appointment)</p>
-              </div>
-            </div>
-
-            {/* Quick Links */}
-            <div className="md:col-span-3 space-y-2">
-              <h4 className="text-xs font-bold text-white uppercase tracking-wider">Quick Navigation</h4>
-              <ul className="space-y-2 pt-1 text-slate-400">
-                <li>
-                  <Link href="/request" className="text-emerald-400 font-bold hover:text-emerald-300 transition-colors flex items-center gap-1.5">
-                    <Wrench className="w-3.5 h-3.5" />
-                    <span>Book a Service</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/worker-register" className="text-amber-400 font-bold hover:text-amber-300 transition-colors flex items-center gap-1.5">
-                    <UserCheck className="w-3.5 h-3.5" />
-                    <span>Register as Technician</span>
-                  </Link>
-                </li>
-                <li>
-                  <a href="#portfolio" className="hover:text-emerald-400 transition-colors">
-                    Portfolio Showcase
-                  </a>
-                </li>
-                <li>
-                  <a href="#services" className="hover:text-emerald-400 transition-colors">
-                    Interior &amp; Trade Services
-                  </a>
-                </li>
-                <li>
-                  <a href="#process" className="hover:text-emerald-400 transition-colors">
-                    How We Work
-                  </a>
-                </li>
-                <li>
-                  <a href="#faq" className="hover:text-emerald-400 transition-colors">
-                    Frequently Asked Questions
-                  </a>
-                </li>
-                <li>
-                  <Link href="/track" className="hover:text-emerald-400 transition-colors">
-                    Track Your Project
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Service Areas */}
-            <div className="md:col-span-4 space-y-2">
-              <h4 className="text-xs font-bold text-white uppercase tracking-wider">Service Coverage in Erode & Surrounding</h4>
-              <div className="flex flex-wrap gap-1.5 pt-1 text-[11px] text-slate-400">
-                {VIKASA_CONFIG.serviceAreas.map((loc) => (
-                  <span key={loc} className="bg-slate-900 border border-slate-800 px-2 py-0.5 rounded">
-                    {loc}
-                  </span>
-                ))}
-              </div>
-              <p className="text-[11px] text-slate-500 pt-2">
-                Outstation turnkey projects across Tamil Nadu supported upon prior consultation.
-              </p>
-            </div>
-          </div>
-
-          <div className="pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-500 text-[11px]">
-            <p>© {new Date().getFullYear()} Vikasa Services &amp; Interiors (vikasaservices.in). All rights reserved.</p>
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-              <Link href="/request" className="text-emerald-400 font-bold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 rounded-sm">Book a Service</Link>
-              <Link href="/worker-register" className="text-amber-400 font-bold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 rounded-sm">Register as Technician</Link>
-              <Link href="/track" className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 rounded-sm">Track Request</Link>
-              <Link href="/privacy" className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 rounded-sm">Privacy Policy</Link>
-              <Link href="/technician" className="hover:text-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 rounded-sm">Technician Portal</Link>
-              <Link href="/admin/dashboard" className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 rounded-sm">Admin Login</Link>
-            </div>
-          </div>
-        </div>
-      </footer>
+      {/* 8. Shared Footer with Verified Business Details & Full Service Links */}
+      <SiteFooter />
 
       {/* 9. Mobile Sticky Bottom Quick-Bar with Safe Area Inset Support */}
       <div className="sm:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-3 pt-2 pb-[max(0.625rem,env(safe-area-inset-bottom))] flex items-center justify-between gap-1.5 shadow-xl">

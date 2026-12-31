@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import 'leaflet/dist/leaflet.css';
 import { MatchedWorker } from '@/types';
 
 interface DispatchMapProps {

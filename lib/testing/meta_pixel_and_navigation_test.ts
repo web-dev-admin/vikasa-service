@@ -121,7 +121,12 @@ const privacyPagePath = path.join(process.cwd(), 'app', '(public)', 'privacy', '
 assert.ok(fs.existsSync(privacyPagePath), 'Privacy policy page must exist at app/(public)/privacy/page.tsx');
 const pagePath = path.join(process.cwd(), 'app', '(public)', 'page.tsx');
 const pageContent = fs.readFileSync(pagePath, 'utf8');
-assert.ok(pageContent.includes('/privacy'), 'Main page footer must link to /privacy');
+const footerPath = path.join(process.cwd(), 'components', 'layout', 'SiteFooter.tsx');
+const footerContent = fs.readFileSync(footerPath, 'utf8');
+assert.ok(
+  pageContent.includes('/privacy') || (pageContent.includes('<SiteFooter') && footerContent.includes('/privacy')),
+  'Main page footer must link to /privacy'
+);
 assert.ok(workerRegisterContent.includes('/privacy'), 'Worker registration must link to /privacy');
 console.log('✅ PASSED: Privacy policy page is available and linked in footer and registration form');
 

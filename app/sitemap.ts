@@ -1,34 +1,35 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
+import { PAGE_LAST_MODIFIED, absoluteUrl } from '@/lib/seo/config';
+import { SERVICE_PAGES } from '@/lib/seo/services';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const productionUrl = 'https://vikasaservices.in';
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL && !process.env.NEXT_PUBLIC_SITE_URL.includes('vercel.app')
-      ? process.env.NEXT_PUBLIC_SITE_URL
-      : productionUrl;
-
-  // Meaningful content update timestamp for indexable public pages
-  const lastUpdated = new Date('2026-11-01T00:00:00.000Z');
-
-  // Intended, canonical, indexable public URLs only
-  return [
+  const corePages: MetadataRoute.Sitemap = [
     {
-      url: `${baseUrl}`,
-      lastModified: lastUpdated,
-      changeFrequency: 'weekly',
-      priority: 1.0,
+      url: absoluteUrl('/'),
+      lastModified: PAGE_LAST_MODIFIED.home,
     },
     {
-      url: `${baseUrl}/request`,
-      lastModified: lastUpdated,
-      changeFrequency: 'weekly',
-      priority: 0.9,
+      url: absoluteUrl('/services'),
+      lastModified: PAGE_LAST_MODIFIED.servicesHub,
     },
     {
-      url: `${baseUrl}/worker-register`,
-      lastModified: lastUpdated,
-      changeFrequency: 'monthly',
-      priority: 0.8,
+      url: absoluteUrl('/request'),
+      lastModified: PAGE_LAST_MODIFIED.request,
+    },
+    {
+      url: absoluteUrl('/worker-register'),
+      lastModified: PAGE_LAST_MODIFIED.workerRegister,
+    },
+    {
+      url: absoluteUrl('/privacy'),
+      lastModified: PAGE_LAST_MODIFIED.privacy,
     },
   ];
+
+  const servicePages: MetadataRoute.Sitemap = SERVICE_PAGES.map((service) => ({
+    url: absoluteUrl(`/services/${service.slug}`),
+    lastModified: service.lastModified,
+  }));
+
+  return [...corePages, ...servicePages];
 }

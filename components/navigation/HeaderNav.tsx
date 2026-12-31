@@ -94,30 +94,30 @@ export default function HeaderNav() {
             className="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-semibold text-slate-700"
             aria-label="Primary Desktop Navigation"
           >
-            <a
-              href="#portfolio"
+            <Link
+              href="/#portfolio"
               className="hover:text-emerald-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 rounded-md py-1 px-1"
             >
               Portfolio
-            </a>
-            <a
-              href="#services"
+            </Link>
+            <Link
+              href="/services"
               className="hover:text-emerald-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 rounded-md py-1 px-1"
             >
               Services
-            </a>
-            <a
-              href="#process"
+            </Link>
+            <Link
+              href="/#process"
               className="hover:text-emerald-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 rounded-md py-1 px-1"
             >
               Our Process
-            </a>
-            <a
-              href="#faq"
+            </Link>
+            <Link
+              href="/#faq"
               className="hover:text-emerald-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 rounded-md py-1 px-1"
             >
               FAQ
-            </a>
+            </Link>
             <Link
               href="/track"
               className="hover:text-emerald-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 rounded-md py-1 px-1"
@@ -285,8 +285,8 @@ export default function HeaderNav() {
                 <div className="h-px bg-slate-200/80" />
               </div>
 
-              <a
-                href="#portfolio"
+              <Link
+                href="/#portfolio"
                 onClick={closeMenu}
                 className="flex items-center justify-between p-3 rounded-2xl hover:bg-emerald-50/70 active:scale-[0.98] text-slate-800 hover:text-emerald-950 font-bold text-sm transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1"
               >
@@ -300,10 +300,10 @@ export default function HeaderNav() {
                   </div>
                 </div>
                 <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-600 transition-colors" />
-              </a>
+              </Link>
 
-              <a
-                href="#services"
+              <Link
+                href="/services"
                 onClick={closeMenu}
                 className="flex items-center justify-between p-3.5 rounded-2xl hover:bg-emerald-50/70 active:scale-[0.98] text-slate-800 hover:text-emerald-950 font-bold text-sm transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1"
               >
@@ -317,10 +317,10 @@ export default function HeaderNav() {
                   </div>
                 </div>
                 <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-emerald-600 transition-colors" />
-              </a>
+              </Link>
 
-              <a
-                href="#process"
+              <Link
+                href="/#process"
                 onClick={closeMenu}
                 className="flex items-center justify-between p-3.5 rounded-2xl hover:bg-emerald-50/70 active:scale-[0.98] text-slate-800 hover:text-emerald-950 font-bold text-sm transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1"
               >
@@ -334,10 +334,10 @@ export default function HeaderNav() {
                   </div>
                 </div>
                 <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-emerald-600 transition-colors" />
-              </a>
+              </Link>
 
-              <a
-                href="#faq"
+              <Link
+                href="/#faq"
                 onClick={closeMenu}
                 className="flex items-center justify-between p-3.5 rounded-2xl hover:bg-emerald-50/70 active:scale-[0.98] text-slate-800 hover:text-emerald-950 font-bold text-sm transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1"
               >
@@ -351,7 +351,7 @@ export default function HeaderNav() {
                   </div>
                 </div>
                 <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-emerald-600 transition-colors" />
-              </a>
+              </Link>
 
               <Link
                 href="/track"

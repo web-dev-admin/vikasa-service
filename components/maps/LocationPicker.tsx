@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState, useRef } from 'react';
+import 'leaflet/dist/leaflet.css';
 import { MapPin, Navigation, Compass, AlertCircle } from 'lucide-react';
 import { getDeviceGeolocation, fetchDistrictAndAddress } from '@/lib/utils/location';
 
