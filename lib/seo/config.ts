@@ -1,14 +1,18 @@
 import { VIKASA_CONFIG } from '@/lib/constants';
 
-export const PRODUCTION_URL = 'https://vikasa-service-two.vercel.app';
+export const PRODUCTION_URL = 'https://www.vikasaservices.in';
 
 export function getSiteUrl(): string {
   if (isPreviewDeployment()) {
     return PRODUCTION_URL;
   }
   const envUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (envUrl) {
-    return envUrl.replace(/\/+$/, '');
+  if (envUrl && !envUrl.includes('vercel.app')) {
+    const normalized = envUrl.replace(/\/+$/, '');
+    if (normalized === 'https://vikasaservices.in') {
+      return PRODUCTION_URL;
+    }
+    return normalized;
   }
   return PRODUCTION_URL;
 }

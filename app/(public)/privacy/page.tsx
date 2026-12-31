@@ -79,8 +79,8 @@ export default function PrivacyPolicyPage() {
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               Vikasa Services &amp; Interiors (&quot;Vikasa&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) operates{' '}
-              <a href="https://vikasaservices.in" className="text-emerald-700 font-semibold underline">
-                vikasaservices.in
+              <a href="https://www.vikasaservices.in" className="text-emerald-700 font-semibold underline">
+                www.vikasaservices.in
               </a>
               . This Privacy Policy outlines how we collect, process, and safeguard the personal information of customers booking home trade services and turnkey interiors, as well as technicians applying to join our verified partner network across Tamil Nadu.
             </p>
