@@ -1,10 +1,13 @@
 import { VIKASA_CONFIG } from '@/lib/constants';
 
-export const PRODUCTION_URL = 'https://vikasaservices.in';
+export const PRODUCTION_URL = 'https://vikasa-service-two.vercel.app';
 
 export function getSiteUrl(): string {
+  if (isPreviewDeployment()) {
+    return PRODUCTION_URL;
+  }
   const envUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (envUrl && !envUrl.includes('vercel.app')) {
+  if (envUrl) {
     return envUrl.replace(/\/+$/, '');
   }
   return PRODUCTION_URL;
@@ -78,6 +81,17 @@ export const SEO_BRAND = {
   ],
   extendedInteriorAreas: ['Coimbatore', 'Salem', 'Tiruppur', 'Namakkal'],
 } as const;
+
+export const SERVICE_CATEGORY_KEYWORDS = [
+  'Interior Design',
+  'Carpentry & Plywood Work',
+  'Painting & Wall Finish',
+  'Electrical & Lighting',
+  'Plumbing',
+  'AC & Appliances',
+  'Deep Cleaning',
+  'Other Services',
+] as const;
 
 export const PAGE_LAST_MODIFIED = {
   home: '2026-12-31',

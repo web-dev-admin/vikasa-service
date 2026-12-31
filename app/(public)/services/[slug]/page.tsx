@@ -224,7 +224,10 @@ export default async function ServiceDetailPage({
                   </li>
                 ))}
               </ul>
-              <div className="pt-3 border-t border-slate-100 text-xs text-slate-500">
+              <div className="pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-0.5">
+                <p className="font-semibold text-emerald-800">
+                  Category: {service.serviceCategory}
+                </p>
                 <p className="font-semibold text-slate-800">{SEO_BRAND.legalName}</p>
                 <p>
                   {VIKASA_CONFIG.address.street}, {VIKASA_CONFIG.address.city},{' '}

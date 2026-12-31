@@ -22,7 +22,7 @@ import { buildServicesHubGraph } from '@/lib/seo/schema';
 export const metadata: Metadata = {
   title: 'Interior Design & Home Services in Erode',
   description:
-    'Explore turnkey interiors, modular kitchens, wardrobes, carpentry, plywood work, electrical, plumbing, painting, AC service, and cleaning in Erode.',
+    'Explore Interior Design, Carpentry & Plywood Work, Painting & Wall Finish, Electrical & Lighting, Plumbing, AC & Appliances, Deep Cleaning & Other Services in Erode.',
   alternates: {
     canonical: absoluteUrl('/services'),
   },
@@ -82,7 +82,7 @@ export default function ServicesHubPage() {
                 Interior Design &amp; Home Services in <span className="text-emerald-700">Erode</span>
               </h1>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                From IS:710 marine plywood modular kitchens and turnkey home interiors to coordinator-verified carpenters, electricians, plumbers, painters, AC technicians, and deep cleaning teams across Erode and surrounding Tamil Nadu towns.
+                From Interior Design and Carpentry &amp; Plywood Work (IS:710 marine plywood modular kitchens, wardrobes, TV units, and false ceilings) to coordinator-verified Electrical &amp; Lighting, Plumbing, Painting &amp; Wall Finish, AC &amp; Appliances, Deep Cleaning, and custom Other Services enquiries across Erode and surrounding Tamil Nadu towns.
               </p>
             </div>
 
@@ -184,6 +184,30 @@ export default function ServicesHubPage() {
               </div>
             );
           })}
+
+          {/* Other Services Enquiry Card (no unsupported service claims) */}
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <span className="inline-block text-[11px] font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-100">
+                Custom Home Service Requests
+              </span>
+              <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+                Other Services in Erode
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Have a home maintenance or interior requirement that does not fit cleanly into one of our core categories? Submit it under <strong>Other Services</strong> and our Erode coordinator will call to confirm whether we can support your specific task.
+              </p>
+            </div>
+            <div className="shrink-0">
+              <Link
+                href="/request?cat=other"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition-colors"
+              >
+                <span>Request Other Services</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
         </section>
 
         {/* Service Coverage Summary */}
