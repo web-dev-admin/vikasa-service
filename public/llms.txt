@@ -1,11 +1,11 @@
 # Vikasa Services & Interiors
 
-> Vikasa Services & Interiors (vikasaservices.in) is based in Erode, Tamil Nadu, providing Interior Design, Carpentry & Plywood Work, Painting & Wall Finish, Electrical & Lighting, Plumbing, AC & Appliances, Deep Cleaning, and coordinator-verified Other Services enquiries.
+> Vikasa Services & Interiors (www.vikasaservices.in) is based in Erode, Tamil Nadu, providing Interior Design, Carpentry & Plywood Work, Painting & Wall Finish, Electrical & Lighting, Plumbing, AC & Appliances, Deep Cleaning, and coordinator-verified Other Services enquiries.
 
 ## Business Details
 
 - **Name**: Vikasa Services & Interiors
-- **Website**: https://vikasa-service-two.vercel.app
+- **Website**: https://www.vikasaservices.in
 - **Address**: Perundurai Road, Erode, Tamil Nadu 638001, India
 - **Phone / Helpline**: +91 98656 52420
 - **WhatsApp**: https://wa.me/919865652420
@@ -14,14 +14,14 @@
 
 ## Service Categories
 
-- **Interior Design**: [Turnkey Interior Design](https://vikasa-service-two.vercel.app/services/interior-design), [Modular Kitchens](https://vikasa-service-two.vercel.app/services/modular-kitchen), [Custom Wardrobes](https://vikasa-service-two.vercel.app/services/custom-wardrobes), [TV Unit Design](https://vikasa-service-two.vercel.app/services/tv-unit-design), [False Ceiling](https://vikasa-service-two.vercel.app/services/false-ceiling)
-- **Carpentry & Plywood Work**: [Carpentry Services](https://vikasa-service-two.vercel.app/services/carpentry), [Custom Plywood Work](https://vikasa-service-two.vercel.app/services/plywood-work)
-- **Painting & Wall Finish**: [Painting Services](https://vikasa-service-two.vercel.app/services/painting)
-- **Electrical & Lighting**: [Electrical Services](https://vikasa-service-two.vercel.app/services/electrical)
-- **Plumbing**: [Plumbing Services](https://vikasa-service-two.vercel.app/services/plumbing)
-- **AC & Appliances**: [AC Service & Repair](https://vikasa-service-two.vercel.app/services/ac-service), [Washing Machine Repair](https://vikasa-service-two.vercel.app/services/washing-machine-repair)
-- **Deep Cleaning**: [Home Cleaning Services](https://vikasa-service-two.vercel.app/services/cleaning)
-- **Other Services**: [Custom Requirement Booking](https://vikasa-service-two.vercel.app/request?cat=other) (confirmed via phone coordination)
+- **Interior Design**: [Turnkey Interior Design](https://www.vikasaservices.in/services/interior-design), [Modular Kitchens](https://www.vikasaservices.in/services/modular-kitchen), [Custom Wardrobes](https://www.vikasaservices.in/services/custom-wardrobes), [TV Unit Design](https://www.vikasaservices.in/services/tv-unit-design), [False Ceiling](https://www.vikasaservices.in/services/false-ceiling)
+- **Carpentry & Plywood Work**: [Carpentry Services](https://www.vikasaservices.in/services/carpentry), [Custom Plywood Work](https://www.vikasaservices.in/services/plywood-work)
+- **Painting & Wall Finish**: [Painting Services](https://www.vikasaservices.in/services/painting)
+- **Electrical & Lighting**: [Electrical Services](https://www.vikasaservices.in/services/electrical)
+- **Plumbing**: [Plumbing Services](https://www.vikasaservices.in/services/plumbing)
+- **AC & Appliances**: [AC Service & Repair](https://www.vikasaservices.in/services/ac-service), [Washing Machine Repair](https://www.vikasaservices.in/services/washing-machine-repair)
+- **Deep Cleaning**: [Home Cleaning Services](https://www.vikasaservices.in/services/cleaning)
+- **Other Services**: [Custom Requirement Booking](https://www.vikasaservices.in/request?cat=other) (confirmed via phone coordination)
 
 ## Service Areas
 
@@ -30,24 +30,24 @@
 
 ## Key Public Pages
 
-- [Homepage](https://vikasa-service-two.vercel.app/): Brand overview, portfolio showcase, booking widget, workflow, and FAQs.
-- [All Services](https://vikasa-service-two.vercel.app/services): Complete catalog of interior design and home repair services in Erode.
-- [Book a Service](https://vikasa-service-two.vercel.app/request): Online booking form for home services and interior design consultations.
-- [Join as a Technician](https://vikasa-service-two.vercel.app/worker-register): Registration portal for skilled carpenters, electricians, plumbers, painters, and AC technicians.
-- [Privacy Policy](https://vikasa-service-two.vercel.app/privacy): Data privacy, cookies, and contact protection policy.
+- [Homepage](https://www.vikasaservices.in/): Brand overview, portfolio showcase, booking widget, workflow, and FAQs.
+- [All Services](https://www.vikasaservices.in/services): Complete catalog of interior design and home repair services in Erode.
+- [Book a Service](https://www.vikasaservices.in/request): Online booking form for home services and interior design consultations.
+- [Join as a Technician](https://www.vikasaservices.in/worker-register): Registration portal for skilled carpenters, electricians, plumbers, painters, and AC technicians.
+- [Privacy Policy](https://www.vikasaservices.in/privacy): Data privacy, cookies, and contact protection policy.
 
 ## Dedicated Service Pages
 
-- [Turnkey Interior Design](https://vikasa-service-two.vercel.app/services/interior-design): Residential and commercial turnkey interiors with 3D planning and coordinated execution.
-- [Modular Kitchens](https://vikasa-service-two.vercel.app/services/modular-kitchen): Custom modular kitchens built with IS:710 BWP marine plywood and soft-close hardware.
-- [Custom Wardrobes](https://vikasa-service-two.vercel.app/services/custom-wardrobes): Floor-to-ceiling sliding, hinged, and loft bedroom wardrobes.
-- [TV Unit Design](https://vikasa-service-two.vercel.app/services/tv-unit-design): Floating wooden consoles, fluted wall paneling, and concealed cable management.
-- [False Ceiling](https://vikasa-service-two.vercel.app/services/false-ceiling): Gypsum and POP ceilings with cove and recessed spotlight coordination.
-- [Carpentry Services](https://vikasa-service-two.vercel.app/services/carpentry): Door and window repair, lock installation, hinges, and furniture repair.
-- [Custom Plywood Work](https://vikasa-service-two.vercel.app/services/plywood-work): Lofts, pooja units, study tables, partitions, and custom cabinetry.
-- [Electrical Services](https://vikasa-service-two.vercel.app/services/electrical): Switchboard repair, ceiling fan installation, short circuit diagnosis, and lighting.
-- [Plumbing Services](https://vikasa-service-two.vercel.app/services/plumbing): Tap repair, concealed leakage, drainage clearing, toilet repair, and water tank plumbing.
-- [Painting Services](https://vikasa-service-two.vercel.app/services/painting): Interior and exterior house painting with putty and primer preparation.
-- [AC Service & Repair](https://vikasa-service-two.vercel.app/services/ac-service): AC cleaning, cooling repair, drain leak clearing, and gas refilling inspection.
-- [Washing Machine Repair](https://vikasa-service-two.vercel.app/services/washing-machine-repair): Doorstep repair for front-load, top-load, and semi-automatic washing machines.
-- [Home Cleaning Services](https://vikasa-service-two.vercel.app/services/cleaning): Bathroom deep cleaning, kitchen degreasing, water tank cleaning, and post-renovation cleanups.
+- [Turnkey Interior Design](https://www.vikasaservices.in/services/interior-design): Residential and commercial turnkey interiors with 3D planning and coordinated execution.
+- [Modular Kitchens](https://www.vikasaservices.in/services/modular-kitchen): Custom modular kitchens built with IS:710 BWP marine plywood and soft-close hardware.
+- [Custom Wardrobes](https://www.vikasaservices.in/services/custom-wardrobes): Floor-to-ceiling sliding, hinged, and loft bedroom wardrobes.
+- [TV Unit Design](https://www.vikasaservices.in/services/tv-unit-design): Floating wooden consoles, fluted wall paneling, and concealed cable management.
+- [False Ceiling](https://www.vikasaservices.in/services/false-ceiling): Gypsum and POP ceilings with cove and recessed spotlight coordination.
+- [Carpentry Services](https://www.vikasaservices.in/services/carpentry): Door and window repair, lock installation, hinges, and furniture repair.
+- [Custom Plywood Work](https://www.vikasaservices.in/services/plywood-work): Lofts, pooja units, study tables, partitions, and custom cabinetry.
+- [Electrical Services](https://www.vikasaservices.in/services/electrical): Switchboard repair, ceiling fan installation, short circuit diagnosis, and lighting.
+- [Plumbing Services](https://www.vikasaservices.in/services/plumbing): Tap repair, concealed leakage, drainage clearing, toilet repair, and water tank plumbing.
+- [Painting Services](https://www.vikasaservices.in/services/painting): Interior and exterior house painting with putty and primer preparation.
+- [AC Service & Repair](https://www.vikasaservices.in/services/ac-service): AC cleaning, cooling repair, drain leak clearing, and gas refilling inspection.
+- [Washing Machine Repair](https://www.vikasaservices.in/services/washing-machine-repair): Doorstep repair for front-load, top-load, and semi-automatic washing machines.
+- [Home Cleaning Services](https://www.vikasaservices.in/services/cleaning): Bathroom deep cleaning, kitchen degreasing, water tank cleaning, and post-renovation cleanups.

@@ -25,7 +25,7 @@ export const VIKASA_CONFIG = {
   telUrl: 'tel:+919865652420',
   logoPath: '/logo/vikasa_interior_logo.png',
   domain: 'vikasaservices.in',
-  websiteUrl: 'https://vikasaservices.in',
+  websiteUrl: 'https://www.vikasaservices.in',
   serviceAreas: [
     'Erode City',
     'Perundurai',

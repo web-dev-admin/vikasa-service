@@ -36,6 +36,35 @@ const immutableCache = [
 const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
+  async redirects() {
+    return [
+      // Permanent redirect from non-www apex domain to official www domain
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "vikasaservices.in",
+          },
+        ],
+        destination: "https://www.vikasaservices.in/:path*",
+        permanent: true,
+      },
+      // Permanent redirect from legacy public Vercel production alias to official www domain
+      // Unique branch/hash preview deployment hostnames are NOT matched so previews remain testable
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "vikasa-service-two.vercel.app",
+          },
+        ],
+        destination: "https://www.vikasaservices.in/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
